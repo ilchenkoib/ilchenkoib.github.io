@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Igor Ilchenko — infrastructure, networking, security, and automation."
+    />
+    <title>Igor Ilchenko — Infrastructure & Automation</title>
+    <style>
+      :root {
+        --paper: #f4f0e7;
+        --paper-deep: #e9e2d5;
+        --ink: #1d211f;
+        --muted: #5d625d;
+        --line: #c9c5b9;
+        --accent: #1d5c49;
+        --accent-soft: #dce9df;
+        --wip: #f8f0cf;
+        --max-width: 920px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(rgba(29, 33, 31, 0.025) 1px, transparent 1px),
+          var(--paper);
+        background-size: 100% 5px;
+        color: var(--ink);
+        font: 18px/1.65 Georgia, "Times New Roman", serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.16em;
+      }
+
+      a:hover,
+      a:focus-visible {
+        color: var(--accent);
+      }
+
+      .page {
+        width: min(calc(100% - 40px), var(--max-width));
+        margin: 0 auto;
+        padding: 34px 0 72px;
+      }
+
+      header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .wordmark {
+        margin: 0;
+        font: 700 1rem/1.2 "Courier New", Courier, monospace;
+        letter-spacing: 0.02em;
+      }
+
+      nav {
+        display: flex;
+        gap: 16px;
+        font: 0.78rem/1.2 "Courier New", Courier, monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      nav a {
+        text-decoration: none;
+      }
+
+      .development-note {
+        margin: 28px 0 62px;
+        padding: 10px 13px;
+        border: 1px solid #d4c48e;
+        background: var(--wip);
+        color: #5d511d;
+        font: 0.78rem/1.45 "Courier New", Courier, monospace;
+      }
+
+      .development-note strong {
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(180px, 0.75fr);
+        gap: 48px;
+        align-items: end;
+        margin-bottom: 82px;
+      }
+
+      .eyebrow,
+      .section-label {
+        margin: 0 0 14px;
+        color: var(--accent);
+        font: 0.76rem/1.4 "Courier New", Courier, monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2 {
+        font-weight: 400;
+        text-wrap: pretty;
+      }
+
+      h1 {
+        max-width: 13ch;
+        margin: 0;
+        font-size: clamp(3rem, 8vw, 6.8rem);
+        line-height: 0.92;
+        letter-spacing: -0.055em;
+      }
+
+      .hero-side {
+        padding-bottom: 5px;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .hero-side p {
+        margin: 0;
+      }
+
+      section {
+        scroll-margin-top: 24px;
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 30px;
+        padding: 32px 0 44px;
+        border-top: 1px solid var(--line);
+      }
+
+      .intro p {
+        max-width: 43ch;
+        margin: 0;
+        font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+        line-height: 1.38;
+        text-wrap: pretty;
+      }
+
+      .focus {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 30px;
+        padding: 42px 0 48px;
+        border-top: 1px solid var(--line);
+      }
+
+      .focus-copy {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 42px;
+      }
+
+      .focus-copy article {
+        border-top: 2px solid var(--accent);
+        padding-top: 12px;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 1.32rem;
+        line-height: 1.2;
+      }
+
+      .focus-copy p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .toolkit {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 30px;
+        padding: 42px 0 48px;
+        border-top: 1px solid var(--line);
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        max-width: 650px;
+      }
+
+      .tag {
+        border: 1px solid var(--line);
+        padding: 7px 10px 6px;
+        background: rgba(255, 255, 255, 0.28);
+        font: 0.83rem/1.2 "Courier New", Courier, monospace;
+      }
+
+      .wip-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        padding: 42px 0 52px;
+        border-top: 1px solid var(--line);
+      }
+
+      .wip-card {
+        min-height: 190px;
+        padding: 24px;
+        border: 1px dashed #aaa393;
+        background: rgba(255, 253, 248, 0.42);
+      }
+
+      .wip-card .section-label {
+        color: var(--muted);
+      }
+
+      .wip-card h2 {
+        font-size: 1.5rem;
+      }
+
+      .wip-card p:last-child {
+        margin-bottom: 0;
+      }
+
+      .wip-card p {
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 22px;
+        border-top: 1px solid var(--ink);
+        color: var(--muted);
+        font: 0.76rem/1.5 "Courier New", Courier, monospace;
+      }
+
+      @media (max-width: 680px) {
+        body {
+          font-size: 17px;
+        }
+
+        .page {
+          width: min(calc(100% - 28px), var(--max-width));
+          padding-top: 22px;
+        }
+
+        header,
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .hero,
+        .intro,
+        .focus,
+        .toolkit {
+          display: block;
+        }
+
+        .hero {
+          margin-bottom: 56px;
+        }
+
+        .hero-side {
+          margin-top: 26px;
+        }
+
+        .section-label {
+          margin-bottom: 18px;
+        }
+
+        .focus-copy,
+        .wip-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .intro,
+        .focus,
+        .toolkit,
+        .wip-grid {
+          padding: 32px 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <p class="wordmark">IGOR ILCHENKO</p>
+        <nav aria-label="Page sections">
+          <a href="#focus">Focus</a>
+          <a href="#toolkit">Toolkit</a>
+          <a href="#in-progress">WIP</a>
+        </nav>
+      </header>
+
+      <aside class="development-note" aria-label="Site development status">
+        <strong>Under active development.</strong> This is an early public draft; more sections will arrive as they are ready.
+      </aside>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Infrastructure · networking · security · automation</p>
+            <h1 id="page-title">Making complex infrastructure easier to run.</h1>
+          </div>
+          <div class="hero-side">
+            <p>
+              15 years operating enterprise networks, cloud platforms, and the automation that keeps them reliable.
+            </p>
+          </div>
+        </section>
+
+        <section class="intro" id="intro" aria-labelledby="intro-label">
+          <p class="section-label" id="intro-label">Intro</p>
+          <p>
+            I work across enterprise networking, cloud, security, and automation. My background includes branch and hub connectivity, managed security, Azure networking, traffic management, and web security for organisations with tens of thousands of people.
+          </p>
+        </section>
+
+        <section class="focus" id="focus" aria-labelledby="focus-label">
+          <p class="section-label" id="focus-label">Focus</p>
+          <div class="focus-copy">
+            <article>
+              <h2>Network and cloud platforms</h2>
+              <p>
+                Enterprise connectivity, Azure networking, application gateways, load balancers, global DNS, and edge services designed for scale and continuity.
+              </p>
+            </article>
+            <article>
+              <h2>Security that can be operated</h2>
+              <p>
+                Managed security, web application firewalls, and practical controls that support delivery without becoming an operational burden.
+              </p>
+            </article>
+            <article>
+              <h2>Automation and infrastructure practice</h2>
+              <p>
+                API integrations, in-house tools, runbooks, GitOps, and Infrastructure as Code that make repeated changes safer and easier to understand.
+              </p>
+            </article>
+            <article>
+              <h2>AI-assisted operations</h2>
+              <p>
+                Helping engineering teams use AI agents for infrastructure work, documentation, and operational workflows while keeping human judgment in the loop.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="toolkit" id="toolkit" aria-labelledby="toolkit-label">
+          <p class="section-label" id="toolkit-label">Working toolkit</p>
+          <div class="tags" aria-label="Technology and practice areas">
+            <span class="tag">Linux</span>
+            <span class="tag">Ansible</span>
+            <span class="tag">Azure networking</span>
+            <span class="tag">Akamai</span>
+            <span class="tag">Enterprise networking</span>
+            <span class="tag">Application Gateway</span>
+            <span class="tag">Load balancing</span>
+            <span class="tag">Global DNS</span>
+            <span class="tag">WAF</span>
+            <span class="tag">Managed security</span>
+            <span class="tag">APIs</span>
+            <span class="tag">GitOps</span>
+            <span class="tag">Infrastructure as Code</span>
+            <span class="tag">AI agents</span>
+          </div>
+        </section>
+
+        <section class="wip-grid" id="in-progress" aria-label="Sections in progress">
+          <article class="wip-card">
+            <p class="section-label">Work in progress</p>
+            <h2>How I work</h2>
+            <p>
+              This section will describe the operating principles behind the work: clarity, repeatability, resilience, and useful automation.
+            </p>
+          </article>
+          <article class="wip-card">
+            <p class="section-label">Work in progress</p>
+            <h2>Selected experience</h2>
+            <p>
+              Anonymised examples of enterprise-scale work will appear here. No confidential architecture, customers, or internal details.
+            </p>
+          </article>
+        </section>
+      </main>
+
+      <footer>
+        <span>© 2026 Igor Ilchenko</span>
+        <span>Early public draft</span>
+      </footer>
+    </div>
+  </body>
+</html>
