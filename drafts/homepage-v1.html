@@ -108,10 +108,6 @@
       }
 
       .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.55fr) minmax(180px, 0.75fr);
-        gap: 48px;
-        align-items: end;
         margin-bottom: 82px;
       }
 
@@ -131,17 +127,17 @@
       }
 
       h1 {
-        max-width: 13ch;
         margin: 0;
-        font-size: clamp(3rem, 8vw, 6.8rem);
-        line-height: 0.92;
+        font-size: clamp(2.8rem, 6.5vw, 5rem);
+        line-height: 1.02;
         letter-spacing: -0.055em;
       }
 
       .hero-side {
-        padding-bottom: 5px;
-        color: var(--muted);
-        font-size: 0.96rem;
+        max-width: 58ch;
+        margin-top: 24px;
+        color: var(--ink);
+        font-size: 1.15rem;
       }
 
       .hero-side p {
@@ -289,10 +285,6 @@
 
         .hero {
           margin-bottom: 56px;
-        }
-
-        .hero-side {
-          margin-top: 26px;
         }
 
         .section-label {
