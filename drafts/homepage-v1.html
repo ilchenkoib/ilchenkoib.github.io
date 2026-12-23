@@ -59,6 +59,7 @@
 
       header {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
         gap: 24px;
@@ -88,7 +89,6 @@
         display: flex;
         flex-wrap: wrap;
         gap: 8px 20px;
-        padding-top: 16px;
         color: var(--muted);
         font: 0.8rem/1.5 "Courier New", Courier, monospace;
       }
@@ -323,18 +323,17 @@
     <div class="page">
       <header>
         <p class="wordmark">IGOR ILCHENKO</p>
+        <div class="contact-links" aria-label="Contact links">
+          <a href="mailto:ilchenkoib@gmail.com">ilchenkoib at gmail.com</a>
+          <a href="https://www.linkedin.com/in/igor-ilchenko-745b26b8/">LinkedIn</a>
+          <a href="https://github.com/ilchenkoib">GitHub</a>
+        </div>
         <nav aria-label="Page sections">
           <a href="#focus">Focus</a>
           <a href="#toolkit">Toolkit</a>
           <a href="#in-progress">WIP</a>
         </nav>
       </header>
-
-      <div class="contact-links" aria-label="Contact links">
-        <a href="mailto:ilchenkoib@gmail.com">ilchenkoib at gmail.com</a>
-        <a href="https://www.linkedin.com/in/igor-ilchenko-745b26b8/">LinkedIn</a>
-        <a href="https://github.com/ilchenkoib">GitHub</a>
-      </div>
 
       <aside class="development-note" aria-label="Site development status">
         <strong>Under active development.</strong> This is an early public draft; more sections will arrive as they are ready.
@@ -356,7 +355,7 @@
         <section class="intro" id="intro" aria-labelledby="intro-label">
           <p class="section-label" id="intro-label">Intro</p>
           <p>
-            Over 15 years of experience in enterprise infrastructure and networking, spanning large-scale connectivity, managed security, Azure networking, traffic management, and web security for organisations with tens of thousands of people.
+            Over 15 years of experience in enterprise infrastructure and networking, including management of site-to-site connectivity across distributed enterprise networks, as well as managed security, Azure networking, traffic management, and web security for organisations with tens of thousands of people.
           </p>
         </section>
 
